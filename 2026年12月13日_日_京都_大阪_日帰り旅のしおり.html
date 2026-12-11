@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>2026年12月13日（日）京都・大阪 日帰り旅のしおり</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Inter', 'Noto Sans JP', sans-serif;
+      background-color: #f8fafc;
+      color: #1e293b;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .step-card {
+      transition: all 0.2s ease;
+    }
+    .step-card.completed {
+      opacity: 0.65;
+      background-color: #f1f5f9;
+    }
+    .step-card.completed .step-title {
+      text-decoration: line-through;
+      color: #64748b;
+    }
+    @media print {
+      .no-print {
+        display: none !important;
+      }
+      body {
+        background-color: #ffffff;
+      }
+      .step-card {
+        break-inside: avoid;
+        box-shadow: none !important;
+        border: 1px solid #cbd5e1 !important;
+      }
+    }
+  </style>
+</head>
+<body class="min-h-screen pb-16">
+
+  <!-- Top Header -->
+  <header class="bg-gradient-to-br from-indigo-950 via-purple-900 to-indigo-900 text-white shadow-lg">
+    <div class="max-w-2xl mx-auto px-4 pt-6 pb-8">
+      <div class="flex items-center justify-between gap-2 mb-3">
+        <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-bold tracking-wider bg-purple-500/30 border border-purple-300/30 text-purple-100">
+          2026.12.13 (SUN) DAY TRIP
+        </span>
+        <div class="flex items-center gap-2 no-print">
+          <button onclick="resetProgress()" class="px-3 py-1.5 rounded-lg text-xs font-medium bg-white/10 hover:bg-white/20 text-purple-100 transition">
+            チェック解除
+          </button>
+          <button onclick="window.print()" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-white text-indigo-950 hover:bg-purple-50 shadow-sm transition">
+            印刷 / PDF保存
+          </button>
+        </div>
+      </div>
+
+      <h1 class="text-2xl sm:text-3xl font-bold tracking-tight leading-snug mb-2">
+        2026年12月13日（日）<br class="sm:hidden">京都・大阪 日帰りスケジュール
+      </h1>
+      <p class="text-purple-200 text-xs sm:text-sm leading-relaxed">
+        ラーメン二郎京都店 → #FR2 撫子 → さかえすし → 京橋ライブ → 担々麺「食す」
+      </p>
+
+      <!-- Progress Bar -->
+      <div class="mt-5 bg-black/25 rounded-xl p-3 border border-white/10 no-print">
+        <div class="flex justify-between items-center text-xs mb-1.5">
+          <span class="text-purple-200 font-medium">本日の進行度</span>
+          <span id="progress-text" class="font-bold text-white">0 / 22 完了 (0%)</span>
+        </div>
+        <div class="w-full bg-white/15 rounded-full h-2 overflow-hidden">
+          <div id="progress-bar" class="bg-gradient-to-r from-purple-400 to-pink-400 h-2 rounded-full transition-all duration-300" style="width: 0%"></div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-2xl mx-auto px-4 -mt-4 space-y-6">
+
+    <!-- Shinkansen Reservation Card -->
+    <section class="bg-white rounded-2xl shadow-md border border-slate-200/80 overflow-hidden">
+      <div class="bg-slate-900 text-white px-4 py-3 flex items-center justify-between">
+        <div class="flex items-center gap-2">
+          <span class="text-base">🚅</span>
+          <h2 class="font-bold text-sm sm:text-base tracking-wide">新幹線予約情報（EX旅トクX）</h2>
+        </div>
+        <span class="text-[11px] bg-amber-500/20 text-amber-300 border border-amber-400/30 px-2 py-0.5 rounded-md font-semibold">
+          時間帯・席数限定
+        </span>
+      </div>
+
+      <div class="p-4 space-y-3">
+        <!-- Outbound -->
+        <div class="p-3 rounded-xl bg-indigo-50/70 border border-indigo-100">
+          <div class="flex flex-wrap items-center justify-between gap-1 mb-1">
+            <span class="text-xs font-bold px-2 py-0.5 rounded bg-indigo-600 text-white">往路</span>
+            <span class="text-xs font-semibold text-indigo-900">こだま803号（N700系16両）</span>
+          </div>
+          <div class="flex items-baseline justify-between flex-wrap gap-2 mt-1.5">
+            <div class="text-base sm:text-lg font-bold text-slate-900">
+              品川駅 <span class="text-indigo-700">07:04発</span> → 京都駅 <span class="text-indigo-700">10:34着</span>
+            </div>
+            <div class="text-xs sm:text-sm font-bold text-slate-700 bg-white px-2.5 py-1 rounded-lg border border-indigo-100 shadow-2xs">
+              14号車 5番C席 <span class="font-normal text-slate-500">（普通車・禁煙）</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Return -->
+        <div class="p-3 rounded-xl bg-purple-50/70 border border-purple-100">
+          <div class="flex flex-wrap items-center justify-between gap-1 mb-1">
+            <span class="text-xs font-bold px-2 py-0.5 rounded bg-purple-700 text-white">復路</span>
+            <span class="text-xs font-semibold text-purple-900">ひかり666号（N700系16両）</span>
+          </div>
+          <div class="flex items-baseline justify-between flex-wrap gap-2 mt-1.5">
+            <div class="text-base sm:text-lg font-bold text-slate-900">
+              京都駅 <span class="text-purple-700">20:36発</span> → 品川駅 <span class="text-purple-700">22:59着</span>
+            </div>
+            <div class="text-xs sm:text-sm font-bold text-slate-700 bg-white px-2.5 py-1 rounded-lg border border-purple-100 shadow-2xs">
+              12号車 11番A席 <span class="font-normal text-slate-500">（普通車・禁煙）</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Alert Note -->
+        <div class="flex items-start gap-2.5 p-3 rounded-xl bg-rose-50 border border-rose-200 text-rose-900 text-xs sm:text-sm leading-relaxed">
+          <span class="text-base shrink-0 mt-0.5">⚠️</span>
+          <div>
+            <strong class="font-bold text-rose-700">重要：EX旅トクXは乗り遅れ厳禁</strong><br>
+            時間帯・席数限定商品のため、乗り遅れると後続列車の自由席への振替ができず、乗車券・特急券の買い直しになります。
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Timeline Section -->
+    <section>
+      <div class="flex items-center justify-between mb-3 px-1">
+        <h2 class="text-lg font-bold text-slate-900 flex items-center gap-2">
+          <span class="w-1.5 h-5 bg-purple-700 rounded-full inline-block"></span>
+          タイムスケジュール
+        </h2>
+        <span class="text-xs text-slate-500 no-print">タップで完了チェック</span>
+      </div>
+
+      <div id="timeline-container" class="space-y-3">
+        <!-- Steps rendered via JavaScript -->
+      </div>
+    </section>
+
+    <!-- Key Tips & Checklist -->
+    <section class="bg-white rounded-2xl shadow-md border border-slate-200/80 p-4 sm:p-5">
+      <h2 class="text-base sm:text-lg font-bold text-slate-900 flex items-center gap-2 mb-3">
+        <span class="text-lg">📌</span>
+        当日の重要ポイント・攻略メモ
+      </h2>
+      <div class="space-y-3 text-xs sm:text-sm text-slate-700 leading-relaxed">
+        <div class="p-3 rounded-xl bg-amber-50/80 border border-amber-200/80">
+          <div class="font-bold text-amber-900 mb-1">🚃 摂津富田駅の電車種別に注意！</div>
+          <p>
+            摂津富田駅はJR京都線の<strong class="text-amber-900 underline decoration-amber-400 decoration-2">「普通」のみ停車</strong>します（新快速・快速は通過）。<br>
+            行きは大阪駅から「普通」に乗車し、帰りは1駅隣の<strong class="text-indigo-900">「高槻駅」で「新快速」に乗り換える</strong>と京都駅まで約13分（10分以上短縮）で戻れます。
+          </p>
+        </div>
+
+        <div class="p-3 rounded-xl bg-rose-50/80 border border-rose-200/80">
+          <div class="font-bold text-rose-900 mb-1">⏰ 帰りのデッドラインは「19:50前後」</div>
+          <p>
+            京都駅20:36発の新幹線に余裕を持って間に合わせるため、<strong class="text-rose-800">19:50発前後の摂津富田駅発（普通・高槻方面）</strong>に乗車するのが安全な最終ラインです（20:15頃に京都駅着）。
+          </p>
+        </div>
+
+        <div class="p-3 rounded-xl bg-purple-50/80 border border-purple-200/80">
+          <div class="font-bold text-purple-900 mb-1">🍜 3食フルコースの胃袋ペース配分</div>
+          <p>
+            「二郎京都店 → 回転すし さかえ → 担々麺 食す」の3連戦になります。最初の二郎で麺量を「少なめ・半分」などに調整し、さかえでも腹八分目に抑えておくと、最後の担々麺まで最高に美味しく完食できます。
+          </p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="max-w-2xl mx-auto px-4 mt-8 text-center text-xs text-slate-400">
+    2026年12月13日（日）京都・大阪 日帰り旅のしおり
+  </footer>
+
+  <script>
+    const scheduleData = [
+      {
+        id: "step-1",
+        time: "07:04 - 10:34",
+        type: "move",
+        badge: "新幹線・往路",
+        title: "品川駅 → 京都駅（こだま803号）",
+        detail: "14号車 5番C席（普通車・禁煙 / EX旅トクX）。京都駅到着後、JR奈良線ホームへ移動。",
+        mapQuery: "京都駅"
+      },
+      {
+        id: "gap-1",
+        time: "10:34 - 10:45",
+        type: "free",
+        badge: "フリー",
+        title: "空き時間(11分)",
+        detail: "新幹線ホームからJR奈良線ホーム（8〜10番線）への乗り換え・移動バッファ。",
+        mapQuery: "京都駅"
+      },
+      {
+        id: "step-2",
+        time: "10:45 - 11:25",
+        type: "move",
+        badge: "移動 約35〜40分",
+        title: "京都駅 → 一乗寺駅",
+        detail: "JR奈良線（1駅）→ 東福寺駅（京阪本線）→ 出町柳駅（叡山電鉄）→ 一乗寺駅下車。",
+        mapQuery: "一乗寺駅"
+      },
+      {
+        id: "step-3",
+        time: "11:25 - 12:30",
+        type: "food",
+        badge: "ランチ①",
+        title: "ラーメン二郎 京都店",
+        detail: "一乗寺駅改札すぐ目の前。食券先買い制・左通路並び。日曜昼営業（11:00〜14:30）。※夜の連食に備えて麺量調整推奨。",
+        mapQuery: "ラーメン二郎 京都店"
+      },
+      {
+        id: "gap-2",
+        time: "12:30 - 12:40",
+        type: "free",
+        badge: "フリー",
+        title: "空き時間(10分)",
+        detail: "食後の一休み・叡山電鉄一乗寺駅の電車待ち時間。",
+        mapQuery: "一乗寺駅"
+      },
+      {
+        id: "step-4",
+        time: "12:40 - 13:10",
+        type: "move",
+        badge: "移動 約25〜30分",
+        title: "一乗寺駅 → 祇園四条駅",
+        detail: "叡山電鉄 → 出町柳駅（京阪本線・特急）→ 祇園四条駅下車（四条通を東へ徒歩約7〜8分）。",
+        mapQuery: "祇園四条駅"
+      },
+      {
+        id: "step-5",
+        time: "13:10 - 13:30",
+        type: "shop",
+        badge: "ショッピング",
+        title: "#FR2 撫子（祇園）",
+        detail: "滞在目安15〜20分。営業時間11:00〜20:00。八坂神社近くの京都限定店舗。",
+        mapQuery: "#FR2 撫子"
+      },
+      {
+        id: "gap-3",
+        time: "13:30 - 13:40",
+        type: "free",
+        badge: "フリー",
+        title: "空き時間(10分)",
+        detail: "祇園から四条大橋を渡って阪急「京都河原町駅」までの徒歩移動・電車待ち。",
+        mapQuery: "京都河原町駅"
+      },
+      {
+        id: "step-6",
+        time: "13:40 - 14:25",
+        type: "move",
+        badge: "移動 約45分",
+        title: "京都河原町駅 → 大阪梅田駅",
+        detail: "阪急京都線（特急・追加料金なし）で終点・大阪梅田駅へ移動。",
+        mapQuery: "大阪梅田駅"
+      },
+      {
+        id: "gap-4",
+        time: "14:25 - 14:35",
+        type: "free",
+        badge: "フリー",
+        title: "空き時間(10分)",
+        detail: "阪急大阪梅田駅から阪急東通商店街の店舗までの徒歩移動。",
+        mapQuery: "回転すし さかえ 阪急東通り店"
+      },
+      {
+        id: "step-7",
+        time: "14:35 - 15:35",
+        type: "food",
+        badge: "食事②",
+        title: "回転すし さかえ 阪急東通り店（梅田）",
+        detail: "15時台の空いている時間帯にサクッと寿司。営業時間11:00〜翌7:00。腹八分目が目安。",
+        mapQuery: "回転すし さかえ 阪急東通り店"
+      },
+      {
+        id: "gap-5",
+        time: "15:35 - 15:50",
+        type: "free",
+        badge: "フリー",
+        title: "空き時間(15分)",
+        detail: "東通り商店街からJR大阪駅（大阪環状線ホーム）までの徒歩移動。",
+        mapQuery: "JR大阪駅"
+      },
+      {
+        id: "step-8",
+        time: "15:50 - 16:05",
+        type: "move",
+        badge: "移動 約7分",
+        title: "JR大阪駅 → 京橋駅",
+        detail: "JR大阪環状線（外回り）で京橋駅へ移動。",
+        mapQuery: "京橋駅 大阪"
+      },
+      {
+        id: "gap-6",
+        time: "16:05 - 17:00",
+        type: "free",
+        badge: "フリー",
+        title: "空き時間(55分)",
+        detail: "コインロッカーへの荷物預け、カフェ休憩、ライブ会場への移動・開演待機。",
+        mapQuery: "京橋駅 大阪"
+      },
+      {
+        id: "step-9",
+        time: "17:00 - 18:00",
+        type: "live",
+        badge: "メインイベント",
+        title: "京橋でライブ参戦",
+        detail: "17:00開演 / 18:00終演。",
+        mapQuery: "京橋駅 大阪"
+      },
+      {
+        id: "gap-7",
+        time: "18:00 - 18:10",
+        type: "free",
+        badge: "フリー",
+        title: "空き時間(10分)",
+        detail: "ライブ会場から移動・コインロッカーの荷物回収・JR京橋駅ホームへ。",
+        mapQuery: "京橋駅 大阪"
+      },
+      {
+        id: "step-10",
+        time: "18:10 - 18:50",
+        type: "move",
+        badge: "移動 約35〜40分",
+        title: "京橋駅 → 摂津富田駅",
+        detail: "JR大阪環状線 → 大阪駅 → JR京都線（※必ず「普通」に乗車。新快速・快速は通過するため注意）。",
+        mapQuery: "摂津富田駅"
+      },
+      {
+        id: "gap-8",
+        time: "18:50 - 18:55",
+        type: "free",
+        badge: "フリー",
+        title: "空き時間(5分)",
+        detail: "摂津富田駅南口から店舗までの徒歩移動（徒歩約2分）。",
+        mapQuery: "坦々麺 食す 摂津富田"
+      },
+      {
+        id: "step-11",
+        time: "18:55 - 19:40",
+        type: "food",
+        badge: "ディナー③・シメ",
+        title: "坦々麺 食す 〜kusu〜（摂津富田）",
+        detail: "摂津富田駅南口から徒歩2分。日曜夜営業（17:30〜21:00）。遠征のシメに絶品担々麺。",
+        mapQuery: "坦々麺 食す 摂津富田"
+      },
+      {
+        id: "gap-9",
+        time: "19:40 - 19:50",
+        type: "free",
+        badge: "フリー",
+        title: "空き時間(10分)",
+        detail: "店舗から摂津富田駅ホームへの徒歩移動・電車待ち。",
+        mapQuery: "摂津富田駅"
+      },
+      {
+        id: "step-12",
+        time: "19:50 - 20:15",
+        type: "move",
+        badge: "移動 約22〜25分",
+        title: "摂津富田駅 → 京都駅",
+        detail: "JR普通（1駅約3分）→ 隣の「高槻駅」でJR京都線「新快速」に乗り換え（約13分）→ 京都駅着。",
+        mapQuery: "京都駅"
+      },
+      {
+        id: "gap-10",
+        time: "20:15 - 20:36",
+        type: "free",
+        badge: "フリー",
+        title: "空き時間(21分)",
+        detail: "京都駅でのお土産購入・飲み物調達・新幹線ホームへの移動時間。",
+        mapQuery: "京都駅"
+      },
+      {
+        id: "step-13",
+        time: "20:36 - 22:59",
+        type: "move",
+        badge: "新幹線・復路",
+        title: "京都駅 → 品川駅（ひかり666号）",
+        detail: "12号車 11番A席（普通車・禁煙 / EX旅トクX）。",
+        mapQuery: "品川駅"
+      }
+    ];
+
+    const STORAGE_KEY = "kyoto_osaka_trip_20261213_v2";
+    let completedSteps = {};
+
+    try {
+      const saved = localStorage.getItem(STORAGE_KEY);
+      if (saved) completedSteps = JSON.parse(saved);
+    } catch (e) {
+      console.warn("Storage unavailable", e);
+    }
+
+    function getBadgeStyle(type) {
+      switch (type) {
+        case "food":
+          return "bg-amber-100 text-amber-800 border-amber-200";
+        case "shop":
+          return "bg-purple-100 text-purple-800 border-purple-200";
+        case "live":
+          return "bg-rose-100 text-rose-800 border-rose-200";
+        case "free":
+          return "bg-emerald-100 text-emerald-800 border-emerald-200";
+        default:
+          return "bg-slate-100 text-slate-700 border-slate-200";
+      }
+    }
+
+    function getCardAccent(type) {
+      switch (type) {
+        case "food":
+          return "border-l-4 border-l-amber-500";
+        case "shop":
+          return "border-l-4 border-l-purple-600";
+        case "live":
+          return "border-l-4 border-l-rose-500 bg-rose-50/20";
+        case "free":
+          return "border-l-4 border-l-emerald-500 bg-emerald-50/30";
+        default:
+          return "border-l-4 border-l-indigo-400";
+      }
+    }
+
+    function updateProgress() {
+      const total = scheduleData.length;
+      const done = scheduleData.filter(s => completedSteps[s.id]).length;
+      const pct = Math.round((done / total) * 100);
+      document.getElementById("progress-text").textContent = `${done} / ${total} 完了 (${pct}%)`;
+      document.getElementById("progress-bar").style.width = `${pct}%`;
+    }
+
+    function toggleStep(id) {
+      completedSteps[id] = !completedSteps[id];
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(completedSteps));
+      } catch (e) {}
+      renderTimeline();
+    }
+
+    function resetProgress() {
+      completedSteps = {};
+      try {
+        localStorage.removeItem(STORAGE_KEY);
+      } catch (e) {}
+      renderTimeline();
+    }
+
+    function renderTimeline() {
+      const container = document.getElementById("timeline-container");
+      container.innerHTML = "";
+
+      scheduleData.forEach(step => {
+        const isDone = !!completedSteps[step.id];
+        const mapUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(step.mapQuery)}`;
+
+        const card = document.createElement("div");
+        card.className = `step-card bg-white rounded-xl shadow-xs border border-slate-200/90 p-3.5 sm:p-4 cursor-pointer select-none ${getCardAccent(step.type)} ${isDone ? "completed" : ""}`;
+        card.onclick = (e) => {
+          if (e.target.closest("a")) return;
+          toggleStep(step.id);
+        };
+
+        card.innerHTML = `
+          <div class="flex items-start gap-3">
+            <div class="pt-0.5 shrink-0 no-print">
+              <div class="w-6 h-6 rounded-full border-2 flex items-center justify-center transition ${isDone ? "bg-purple-700 border-purple-700 text-white" : "border-slate-300 bg-white"}">
+                ${isDone ? '<svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>' : ""}
+              </div>
+            </div>
+            <div class="flex-1 min-w-0">
+              <div class="flex flex-wrap items-center justify-between gap-1.5 mb-1">
+                <span class="text-xs sm:text-sm font-bold text-indigo-950 font-mono tracking-tight bg-indigo-50 px-2 py-0.5 rounded">
+                  ${step.time}
+                </span>
+                <span class="text-[11px] font-bold px-2 py-0.5 rounded-full border ${getBadgeStyle(step.type)}">
+                  ${step.badge}
+                </span>
+              </div>
+              <h3 class="step-title text-sm sm:text-base font-bold text-slate-900 leading-snug">
+                ${step.title}
+              </h3>
+              <p class="text-xs sm:text-sm text-slate-600 mt-1 leading-relaxed">
+                ${step.detail}
+              </p>
+              <div class="mt-2.5 flex justify-end no-print">
+                <a href="${mapUrl}" target="_blank" rel="noopener noreferrer"
+                   class="inline-flex items-center gap-1 text-xs font-semibold text-indigo-700 hover:text-indigo-900 bg-indigo-50/80 hover:bg-indigo-100 px-2.5 py-1 rounded-lg transition">
+                  <span>📍 Googleマップで見る</span>
+                </a>
+              </div>
+            </div>
+          </div>
+        `;
+        container.appendChild(card);
+      });
+
+      updateProgress();
+    }
+
+    renderTimeline();
+  </script>
+</body>
+</html>
