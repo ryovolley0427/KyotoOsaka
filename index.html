@@ -26,6 +26,10 @@
       text-decoration: line-through;
       color: #64748b;
     }
+    .packing-item.checked .packing-text {
+      text-decoration: line-through;
+      color: #94a3b8;
+    }
     @media print {
       .no-print {
         display: none !important;
@@ -61,17 +65,17 @@
       </div>
 
       <h1 class="text-2xl sm:text-3xl font-bold tracking-tight leading-snug mb-2">
-        2026年12月13日（日）<br class="sm:hidden">京都・大阪 日帰りスケジュール
+        2026年12月13日（日）<br class="sm:hidden">京都・大阪 日帰り旅のしおり
       </h1>
       <p class="text-purple-200 text-xs sm:text-sm leading-relaxed">
-        ラーメン二郎京都店 → #FR2 撫子 → さかえすし → 京橋ライブ → 担々麺「食す」
+        二郎京都店 → #FR2 撫子 → さかえすし → 551蓬莱 → 京橋ライブ → 担々麺「食す」
       </p>
 
       <!-- Progress Bar -->
       <div class="mt-5 bg-black/25 rounded-xl p-3 border border-white/10 no-print">
         <div class="flex justify-between items-center text-xs mb-1.5">
           <span class="text-purple-200 font-medium">本日の進行度</span>
-          <span id="progress-text" class="font-bold text-white">0 / 22 完了 (0%)</span>
+          <span id="progress-text" class="font-bold text-white">0 / 23 完了 (0%)</span>
         </div>
         <div class="w-full bg-white/15 rounded-full h-2 overflow-hidden">
           <div id="progress-bar" class="bg-gradient-to-r from-purple-400 to-pink-400 h-2 rounded-full transition-all duration-300" style="width: 0%"></div>
@@ -105,7 +109,7 @@
             <div class="text-base sm:text-lg font-bold text-slate-900">
               品川駅 <span class="text-indigo-700">07:04発</span> → 京都駅 <span class="text-indigo-700">10:34着</span>
             </div>
-            <div class="text-xs sm:text-sm font-bold text-slate-700 bg-white px-2.5 py-1 rounded-lg border border-indigo-100 shadow-2xs">
+            <div class="text-xs sm:text-sm font-bold text-slate-700 bg-white px-2.5 py-1 rounded-lg border border-indigo-100">
               14号車 5番C席 <span class="font-normal text-slate-500">（普通車・禁煙）</span>
             </div>
           </div>
@@ -121,7 +125,7 @@
             <div class="text-base sm:text-lg font-bold text-slate-900">
               京都駅 <span class="text-purple-700">20:36発</span> → 品川駅 <span class="text-purple-700">22:59着</span>
             </div>
-            <div class="text-xs sm:text-sm font-bold text-slate-700 bg-white px-2.5 py-1 rounded-lg border border-purple-100 shadow-2xs">
+            <div class="text-xs sm:text-sm font-bold text-slate-700 bg-white px-2.5 py-1 rounded-lg border border-purple-100">
               12号車 11番A席 <span class="font-normal text-slate-500">（普通車・禁煙）</span>
             </div>
           </div>
@@ -153,7 +157,7 @@
       </div>
     </section>
 
-    <!-- Key Tips & Checklist -->
+    <!-- Key Tips Section -->
     <section class="bg-white rounded-2xl shadow-md border border-slate-200/80 p-4 sm:p-5">
       <h2 class="text-base sm:text-lg font-bold text-slate-900 flex items-center gap-2 mb-3">
         <span class="text-lg">📌</span>
@@ -176,11 +180,25 @@
         </div>
 
         <div class="p-3 rounded-xl bg-purple-50/80 border border-purple-200/80">
-          <div class="font-bold text-purple-900 mb-1">🍜 3食フルコースの胃袋ペース配分</div>
+          <div class="font-bold text-purple-900 mb-1">🍜 4食フルコースの胃袋ペース配分</div>
           <p>
-            「二郎京都店 → 回転すし さかえ → 担々麺 食す」の3連戦になります。最初の二郎で麺量を「少なめ・半分」などに調整し、さかえでも腹八分目に抑えておくと、最後の担々麺まで最高に美味しく完食できます。
+            「二郎京都店 → 回転すし さかえ → 551蓬莱 → 担々麺 食す」の豪華4食リレーになります。最初の二郎で麺量を「少なめ・半分」などに調整し、さかえ＆551も腹八分目に抑えておくと、最後の担々麺まで美味しく完食できます。
           </p>
         </div>
+      </div>
+    </section>
+
+    <!-- Packing & Prep Checklist Section -->
+    <section class="bg-white rounded-2xl shadow-md border border-slate-200/80 p-4 sm:p-5">
+      <div class="flex items-center justify-between mb-3">
+        <h2 class="text-base sm:text-lg font-bold text-slate-900 flex items-center gap-2">
+          <span class="text-lg">🎒</span>
+          旅のメモ・持ち物チェックリスト
+        </h2>
+        <span class="text-xs text-slate-400 no-print">タップでチェック</span>
+      </div>
+      <div id="packing-list" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+        <!-- Packing items rendered via JavaScript -->
       </div>
     </section>
 
@@ -207,7 +225,7 @@
         type: "free",
         badge: "フリー",
         title: "空き時間(11分)",
-        detail: "新幹線ホームからJR奈良線ホーム（8〜10番線）への乗り換え・移動バッファ。",
+        detail: "新幹線ホームからJR奈良線ホーム（8〜10番線）への乗り換え・移動。",
         mapQuery: "京都駅"
       },
       {
@@ -223,9 +241,9 @@
         id: "step-3",
         time: "11:25 - 12:30",
         type: "food",
-        badge: "ランチ①",
+        badge: "食事①",
         title: "ラーメン二郎 京都店",
-        detail: "一乗寺駅改札すぐ目の前。食券先買い制・左通路並び。日曜昼営業（11:00〜14:30）。※夜の連食に備えて麺量調整推奨。",
+        detail: "一乗寺駅すぐ目の前。食券先買い制・左通路並び。日曜昼営業（11:00〜14:30）。※連食に備え麺量調整推奨。",
         mapQuery: "ラーメン二郎 京都店"
       },
       {
@@ -234,7 +252,7 @@
         type: "free",
         badge: "フリー",
         title: "空き時間(10分)",
-        detail: "食後の一休み・叡山電鉄一乗寺駅の電車待ち時間。",
+        detail: "食後の休憩・叡山電鉄一乗寺駅の電車待ち時間。",
         mapQuery: "一乗寺駅"
       },
       {
@@ -243,14 +261,14 @@
         type: "move",
         badge: "移動 約25〜30分",
         title: "一乗寺駅 → 祇園四条駅",
-        detail: "叡山電鉄 → 出町柳駅（京阪本線・特急）→ 祇園四条駅下車（四条通を東へ徒歩約7〜8分）。",
+        detail: "叡山電鉄 → 出町柳駅（京阪本線・特急）→ 祇園四条駅下車（四条通を東へ徒歩約7分）。",
         mapQuery: "祇園四条駅"
       },
       {
         id: "step-5",
         time: "13:10 - 13:30",
         type: "shop",
-        badge: "ショッピング",
+        badge: "買い物",
         title: "#FR2 撫子（祇園）",
         detail: "滞在目安15〜20分。営業時間11:00〜20:00。八坂神社近くの京都限定店舗。",
         mapQuery: "#FR2 撫子"
@@ -261,7 +279,7 @@
         type: "free",
         badge: "フリー",
         title: "空き時間(10分)",
-        detail: "祇園から四条大橋を渡って阪急「京都河原町駅」までの徒歩移動・電車待ち。",
+        detail: "祇園から四条大橋を渡り、阪急「京都河原町駅」へ移動。",
         mapQuery: "京都河原町駅"
       },
       {
@@ -270,7 +288,7 @@
         type: "move",
         badge: "移動 約45分",
         title: "京都河原町駅 → 大阪梅田駅",
-        detail: "阪急京都線（特急・追加料金なし）で終点・大阪梅田駅へ移動。",
+        detail: "阪急京都線（特急・追加料金不要）で終点・大阪梅田駅へ移動。",
         mapQuery: "大阪梅田駅"
       },
       {
@@ -297,7 +315,7 @@
         type: "free",
         badge: "フリー",
         title: "空き時間(15分)",
-        detail: "東通り商店街からJR大阪駅（大阪環状線ホーム）までの徒歩移動。",
+        detail: "東通り商店街からJR大阪駅（大阪環状線ホーム）へ移動。",
         mapQuery: "JR大阪駅"
       },
       {
@@ -310,16 +328,16 @@
         mapQuery: "京橋駅 大阪"
       },
       {
-        id: "gap-6",
+        id: "step-9",
         time: "16:05 - 17:00",
-        type: "free",
-        badge: "フリー",
-        title: "空き時間(55分)",
-        detail: "コインロッカーへの荷物預け、カフェ休憩、ライブ会場への移動・開演待機。",
-        mapQuery: "京橋駅 大阪"
+        type: "food",
+        badge: "空き時間(55分)＆食事③",
+        title: "空き時間(55分)：551蓬莱 京阪モール京橋店で購入＆実食",
+        detail: "京橋駅直結の京阪モール京橋店で温かい豚まん・焼売等を購入してその場で食べる！ライブ前の軽食＆コインロッカー整理。",
+        mapQuery: "551蓬莱 京阪モール京橋店"
       },
       {
-        id: "step-9",
+        id: "step-10",
         time: "17:00 - 18:00",
         type: "live",
         badge: "メインイベント",
@@ -328,16 +346,16 @@
         mapQuery: "京橋駅 大阪"
       },
       {
-        id: "gap-7",
+        id: "gap-6",
         time: "18:00 - 18:10",
         type: "free",
         badge: "フリー",
         title: "空き時間(10分)",
-        detail: "ライブ会場から移動・コインロッカーの荷物回収・JR京橋駅ホームへ。",
+        detail: "ライブ終演後、コインロッカーの荷物を回収してJR京橋駅ホームへ移動。",
         mapQuery: "京橋駅 大阪"
       },
       {
-        id: "step-10",
+        id: "step-11",
         time: "18:10 - 18:50",
         type: "move",
         badge: "移動 約35〜40分",
@@ -346,25 +364,25 @@
         mapQuery: "摂津富田駅"
       },
       {
-        id: "gap-8",
+        id: "gap-7",
         time: "18:50 - 18:55",
         type: "free",
         badge: "フリー",
         title: "空き時間(5分)",
-        detail: "摂津富田駅南口から店舗までの徒歩移動（徒歩約2分）。",
+        detail: "摂津富田駅・南口から店舗までの徒歩移動（徒歩約2分）。",
         mapQuery: "坦々麺 食す 摂津富田"
       },
       {
-        id: "step-11",
+        id: "step-12",
         time: "18:55 - 19:40",
         type: "food",
-        badge: "ディナー③・シメ",
+        badge: "食事④・シメ",
         title: "坦々麺 食す 〜kusu〜（摂津富田）",
         detail: "摂津富田駅南口から徒歩2分。日曜夜営業（17:30〜21:00）。遠征のシメに絶品担々麺。",
         mapQuery: "坦々麺 食す 摂津富田"
       },
       {
-        id: "gap-9",
+        id: "gap-8",
         time: "19:40 - 19:50",
         type: "free",
         badge: "フリー",
@@ -373,7 +391,7 @@
         mapQuery: "摂津富田駅"
       },
       {
-        id: "step-12",
+        id: "step-13",
         time: "19:50 - 20:15",
         type: "move",
         badge: "移動 約22〜25分",
@@ -382,16 +400,16 @@
         mapQuery: "京都駅"
       },
       {
-        id: "gap-10",
+        id: "gap-9",
         time: "20:15 - 20:36",
         type: "free",
-        badge: "フリー",
+        badge: "フリー・厳守",
         title: "空き時間(21分)",
-        detail: "京都駅でのお土産購入・飲み物調達・新幹線ホームへの移動時間。",
+        detail: "京都駅でのお土産購入・新幹線ホーム移動。※EX旅トク商品のため20:36発への乗り遅れ厳禁！",
         mapQuery: "京都駅"
       },
       {
-        id: "step-13",
+        id: "step-14",
         time: "20:36 - 22:59",
         type: "move",
         badge: "新幹線・復路",
@@ -401,12 +419,27 @@
       }
     ];
 
-    const STORAGE_KEY = "kyoto_osaka_trip_20261213_v2";
+    const packingItems = [
+      { id: "pack-1", label: "ライブ電子チケット・身分証" },
+      { id: "pack-2", label: "EXアプリログイン確認（交通系IC連携）" },
+      { id: "pack-3", label: "現金（二郎の券売機・ロッカー用100円玉）" },
+      { id: "pack-4", label: "モバイルバッテリー＆充電ケーブル" },
+      { id: "pack-5", label: "ウェットティッシュ（551実食用・二郎用）" },
+      { id: "pack-6", label: "胃腸薬・ブレスケア（連食＆ニンニク対策）" },
+      { id: "pack-7", label: "エコバッグ（#FR2 撫子＆お土産用）" },
+      { id: "pack-8", label: "防寒具（12月中旬の京都・夜の移動用）" }
+    ];
+
+    const STORAGE_KEY = "kyoto_osaka_trip_20261213_v3";
+    const PACKING_KEY = "kyoto_osaka_packing_20261213_v1";
     let completedSteps = {};
+    let checkedPacking = {};
 
     try {
       const saved = localStorage.getItem(STORAGE_KEY);
       if (saved) completedSteps = JSON.parse(saved);
+      const savedPack = localStorage.getItem(PACKING_KEY);
+      if (savedPack) checkedPacking = JSON.parse(savedPack);
     } catch (e) {
       console.warn("Storage unavailable", e);
     }
@@ -457,12 +490,23 @@
       renderTimeline();
     }
 
+    function togglePacking(id) {
+      checkedPacking[id] = !checkedPacking[id];
+      try {
+        localStorage.setItem(PACKING_KEY, JSON.stringify(checkedPacking));
+      } catch (e) {}
+      renderPackingList();
+    }
+
     function resetProgress() {
       completedSteps = {};
+      checkedPacking = {};
       try {
         localStorage.removeItem(STORAGE_KEY);
+        localStorage.removeItem(PACKING_KEY);
       } catch (e) {}
       renderTimeline();
+      renderPackingList();
     }
 
     function renderTimeline() {
@@ -517,7 +561,28 @@
       updateProgress();
     }
 
+    function renderPackingList() {
+      const container = document.getElementById("packing-list");
+      container.innerHTML = "";
+
+      packingItems.forEach(item => {
+        const isChecked = !!checkedPacking[item.id];
+        const el = document.createElement("div");
+        el.className = `packing-item flex items-center gap-2.5 p-2.5 rounded-xl border cursor-pointer select-none transition ${isChecked ? "checked bg-slate-50 border-slate-200" : "bg-white border-slate-200 hover:border-purple-300"}`;
+        el.onclick = () => togglePacking(item.id);
+
+        el.innerHTML = `
+          <div class="w-5 h-5 rounded-md border-2 shrink-0 flex items-center justify-center transition ${isChecked ? "bg-indigo-600 border-indigo-600 text-white" : "border-slate-300 bg-white"}">
+            ${isChecked ? '<svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>' : ""}
+          </div>
+          <span class="packing-text text-xs sm:text-sm font-medium text-slate-700 leading-snug">${item.label}</span>
+        `;
+        container.appendChild(el);
+      });
+    }
+
     renderTimeline();
+    renderPackingList();
   </script>
 </body>
 </html>
